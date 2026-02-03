@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    /* Warm cream background */
-    --background: 30 33% 99%;
+    /* Soft cream background */
+    --background: 40 40% 97%;
     --foreground: 20 10% 16%;
     
     /* Clean white surface panels */
