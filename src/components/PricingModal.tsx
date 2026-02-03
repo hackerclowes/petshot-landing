@@ -23,7 +23,6 @@ const trialTier = {
   tagline: "See what AI can do for your products",
   generations: 10,
   exports: 2,
-  cta: "Start Free Trial",
 };
 
 // Paid tiers with use-case naming
@@ -110,7 +109,7 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                   </div>
                 </div>
                 <button className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 whitespace-nowrap">
-                  {trialTier.cta}
+                  Start for free
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -199,15 +198,9 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                   </div>
 
                   {/* CTA */}
-                  <button
-                    className={cn(
-                      "w-full py-2.5 rounded-lg font-medium text-sm transition-colors duration-200",
-                      tier.popular
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    )}
-                  >
-                    Get Started
+                  <button className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200">
+                    Start for free
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </motion.div>
               ))}
