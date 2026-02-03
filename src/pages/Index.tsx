@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Upload } from "lucide-react";
@@ -8,6 +8,7 @@ import StyleSelector from "@/components/StyleSelector";
 import CategoryTabs from "@/components/CategoryTabs";
 import SocialProof from "@/components/SocialProof";
 import ObjectionBusters from "@/components/ObjectionBusters";
+import ExamplesModal from "@/components/ExamplesModal";
 
 const SIGNUP_URL = "#signup";
 
@@ -66,12 +67,12 @@ const examples = [
 const Index = () => {
   const [activeCategoryId, setActiveCategoryId] = useState("dog-toys");
   const [activeStyleId, setActiveStyleId] = useState("lifestyle");
+  const [isExamplesOpen, setIsExamplesOpen] = useState(false);
 
   // Get examples for current category
   const categoryExamples = examples.filter((e) => e.categoryId === activeCategoryId);
   
   // Get active example based on category and style
-  const activeExampleId = `${activeCategoryId.split('-').map(w => w[0]).join('')}-${activeStyleId}`;
   const activeExample = categoryExamples.find((e) => e.styleId === activeStyleId) || categoryExamples[0];
 
   const handleGetStarted = () => {
@@ -87,15 +88,18 @@ const Index = () => {
   };
 
   return (
-    <div className="relative min-h-screen lg:h-screen w-full overflow-hidden bg-background grain-overlay">
-      {/* Content wrapper above grain */}
-      <div className="relative z-10 h-full flex flex-col">
-        <TopBar onGetStarted={handleGetStarted} />
+    <div className="relative min-h-screen lg:h-screen w-full overflow-hidden bg-background">
+      {/* Content wrapper */}
+      <div className="relative z-10 h-full flex flex-col max-w-7xl mx-auto">
+        <TopBar 
+          onGetStarted={handleGetStarted} 
+          onExamplesClick={() => setIsExamplesOpen(true)}
+        />
 
         {/* Main content */}
-        <main className="flex-1 flex flex-col lg:flex-row px-6 lg:px-12 pb-6 lg:pb-8 gap-8 lg:gap-12 overflow-y-auto lg:overflow-hidden">
+        <main className="flex-1 flex flex-col lg:flex-row px-6 lg:px-16 pb-6 lg:pb-8 gap-8 lg:gap-12 overflow-y-auto lg:overflow-hidden">
           {/* Left column - Copy */}
-          <div className="flex-1 lg:w-[45%] lg:flex-none flex flex-col justify-center py-4 lg:py-0">
+          <div className="flex-1 lg:w-1/2 lg:flex-none flex flex-col justify-center py-4 lg:py-0">
             {/* Headline */}
             <motion.h1
               className="mb-5"
@@ -132,13 +136,13 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
             >
-              <a
-                href="#examples"
-                className="btn-primary-gradient text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:shadow-lg hover:shadow-primary/20 transition-all duration-200"
+              <button
+                onClick={() => setIsExamplesOpen(true)}
+                className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:bg-primary/90 transition-all duration-200"
               >
                 See it in action
-              </a>
-              <button className="flex items-center gap-2 px-5 py-3 rounded-xl border border-border hover:border-muted-foreground/30 hover:bg-card/50 transition-all duration-200">
+              </button>
+              <button className="flex items-center gap-2 px-5 py-3 rounded-xl border border-border hover:border-primary/30 hover:bg-muted/50 transition-all duration-200">
                 <Upload className="w-4 h-4" />
                 <span className="text-sm font-medium">Upload your product</span>
               </button>
@@ -150,7 +154,7 @@ const Index = () => {
 
           {/* Right column - Interactive Demo */}
           <motion.div
-            className="flex-1 lg:w-[55%] lg:flex-none flex flex-col justify-center gap-4"
+            className="flex-1 lg:w-1/2 lg:flex-none flex flex-col justify-center gap-4"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -182,7 +186,7 @@ const Index = () => {
 
         {/* Footer */}
         <motion.footer
-          className="px-6 lg:px-12 py-4 border-t border-border"
+          className="px-6 lg:px-16 py-4 border-t border-border"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.5 }}
@@ -208,6 +212,12 @@ const Index = () => {
           </div>
         </motion.footer>
       </div>
+
+      {/* Examples Modal */}
+      <ExamplesModal 
+        open={isExamplesOpen} 
+        onOpenChange={setIsExamplesOpen} 
+      />
     </div>
   );
 };
