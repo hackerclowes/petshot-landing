@@ -125,36 +125,50 @@ const BeforeAfterSlider = ({
             transition={{ duration: 0.4, ease: "easeOut" }}
           >
             {/* After (full/right) - Lifestyle image */}
-            <div
-              className="absolute inset-0 flex items-center justify-center"
-              style={{ 
-                background: `linear-gradient(135deg, hsl(145 22% 40%) 0%, hsl(145 30% 50%) 100%)` 
-              }}
-            >
-              <div className="text-center">
-                <div className="text-6xl mb-4">🐕</div>
-                <span className="text-lg font-medium text-white/80 tracking-wider">
-                  AFTER
-                </span>
-                <p className="text-sm text-white/50 mt-1">{currentExample.styleName}</p>
-              </div>
+            <div className="absolute inset-0">
+              {currentExample.afterImage ? (
+                <img 
+                  src={currentExample.afterImage} 
+                  alt={`${currentExample.productName} - ${currentExample.styleName}`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div 
+                  className="w-full h-full flex items-center justify-center"
+                  style={{ background: `linear-gradient(135deg, hsl(145 22% 40%) 0%, hsl(145 30% 50%) 100%)` }}
+                >
+                  <div className="text-center">
+                    <div className="text-6xl mb-4">🐕</div>
+                    <span className="text-lg font-medium text-white/80 tracking-wider">AFTER</span>
+                    <p className="text-sm text-white/50 mt-1">{currentExample.styleName}</p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Before (clipped/left) - Plain product */}
             <div
-              className="absolute inset-0 flex items-center justify-center"
-              style={{
-                background: `linear-gradient(135deg, hsl(30 10% 94%) 0%, hsl(30 20% 90%) 100%)`,
-                clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
-              }}
+              className="absolute inset-0"
+              style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
-              <div className="text-center">
-                <div className="text-6xl mb-4">📦</div>
-                <span className="text-lg font-medium text-foreground/70 tracking-wider">
-                  BEFORE
-                </span>
-                <p className="text-sm text-muted-foreground mt-1">{currentExample.productName}</p>
-              </div>
+              {currentExample.beforeImage ? (
+                <img 
+                  src={currentExample.beforeImage} 
+                  alt={`${currentExample.productName} - Before`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div 
+                  className="w-full h-full flex items-center justify-center"
+                  style={{ background: `linear-gradient(135deg, hsl(30 10% 94%) 0%, hsl(30 20% 90%) 100%)` }}
+                >
+                  <div className="text-center">
+                    <div className="text-6xl mb-4">📦</div>
+                    <span className="text-lg font-medium text-foreground/70 tracking-wider">BEFORE</span>
+                    <p className="text-sm text-muted-foreground mt-1">{currentExample.productName}</p>
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>
