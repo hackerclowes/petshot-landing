@@ -1,41 +1,85 @@
 
 
-# Simplify Before/After Slider Interaction
+# Add Privacy Policy and Terms Pages
 
-## Problem
-The current slider has two issues:
-1. A hover overlay blocks the entire panel with "drop your image here" text, making the slider unusable
-2. The slider requires click-and-drag instead of smoothly following the mouse on hover
+## Overview
+Add two legal pages (Privacy Policy and Terms of Service) with placeholder content, and link them from the footer of the landing page.
 
-Since the main CTA button is sufficient for driving signups, the hover overlay adds friction without much benefit.
+---
 
-## Solution
+## New Pages
 
-### Remove the Hover Overlay
-Delete the hover overlay section entirely (lines 163-183). The right panel will now purely showcase the before/after comparison without any distracting overlays.
+### Privacy Policy (`src/pages/Privacy.tsx`)
+A clean text page with:
+- Consistent header with logo (links back to home)
+- Placeholder privacy policy content covering standard sections:
+  - Information We Collect
+  - How We Use Your Information
+  - Data Sharing
+  - Cookies
+  - Your Rights
+  - Contact Information
+- Footer matching the landing page style
 
-### Make Slider Hover-Based
-Change the slider from click-and-drag to hover-based interaction:
-- The slider handle follows the mouse position automatically when hovering over the panel
-- No clicking required - just move the mouse left/right to reveal before/after
-- Keep touch support for mobile (touch-and-drag will still work)
+### Terms of Service (`src/pages/Terms.tsx`)
+A clean text page with:
+- Same header/footer structure as Privacy
+- Placeholder terms content covering:
+  - Acceptance of Terms
+  - Use of Service
+  - User Content
+  - Intellectual Property
+  - Limitation of Liability
+  - Changes to Terms
+  - Contact Information
 
-### Simplify the Component
-- Remove the `isHovered` state since we no longer need it for the overlay
-- Remove the wrapping `<a>` tag since clicking the panel won't navigate anywhere
-- Keep the `onHover` prop to pause auto-cycling when interacting with the slider
+---
 
-## Technical Changes
+## Shared Component
 
-**File: `src/components/BeforeAfterSlider.tsx`**
+### Legal Page Layout (`src/components/LegalPageLayout.tsx`)
+A reusable wrapper component for both pages:
+- Simple header with logo linking to home
+- Centered content area with max-width for readability
+- Consistent typography using the existing design system
+- Subtle footer with navigation back to home
 
-1. Remove the `isHovered` state variable
-2. Update `handleMouseMove` to always update position on hover (remove the `isDragging` check)
-3. Remove the `<a>` wrapper tag - just use the container div directly
-4. Delete the hover overlay section entirely
-5. Keep touch/drag functionality for mobile compatibility
-6. Keep the `onHover` callback to pause auto-cycling
+---
 
-## Result
-Users will be able to smoothly explore the before/after comparison just by moving their mouse across the panel, making the interaction feel more natural and immediate.
+## Footer Update
+
+### Update `src/pages/Index.tsx`
+Modify the footer section (lines 170-181) to include legal links on the right side:
+- Keep existing text on the left
+- Add "Privacy" and "Terms" links on the right
+- Use `Link` from react-router-dom for navigation
+- Style links with muted text color, hover to foreground
+
+---
+
+## Routing Update
+
+### Update `src/App.tsx`
+Add two new routes:
+- `/privacy` → Privacy page
+- `/terms` → Terms page
+
+---
+
+## Technical Details
+
+**Files to create:**
+- `src/pages/Privacy.tsx`
+- `src/pages/Terms.tsx`
+- `src/components/LegalPageLayout.tsx`
+
+**Files to modify:**
+- `src/App.tsx` - Add new routes
+- `src/pages/Index.tsx` - Add footer links
+
+**Design consistency:**
+- Use existing color scheme (background, foreground, muted-foreground)
+- Match typography (font-display for headings, Inter for body)
+- Include grain overlay for visual consistency
+- Scrollable pages (unlike the landing page) since legal content is long
 
