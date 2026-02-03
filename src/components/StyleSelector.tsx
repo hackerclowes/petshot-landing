@@ -3,47 +3,57 @@ import { motion } from "framer-motion";
 interface Style {
   id: string;
   name: string;
-  color: string;
+  description: string;
+  previewEmoji: string;
 }
 
 interface StyleSelectorProps {
   styles: Style[];
-  activeIndex: number;
-  onSelect: (index: number) => void;
+  activeId: string;
+  onSelect: (id: string) => void;
 }
 
-const StyleSelector = ({ styles, activeIndex, onSelect }: StyleSelectorProps) => {
+const StyleSelector = ({ styles, activeId, onSelect }: StyleSelectorProps) => {
   return (
-    <div className="flex gap-3 overflow-x-auto scrollbar-hide py-2 px-1">
-      {styles.map((style, index) => (
-        <motion.button
-          key={style.id}
-          onClick={() => onSelect(index)}
-          className={`
-            relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden
-            transition-all duration-200
-            ${activeIndex === index 
-              ? "ring-2 ring-primary ring-offset-2 ring-offset-background" 
-              : "opacity-60 hover:opacity-90"
-            }
-          `}
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          {/* Thumbnail preview */}
-          <div
-            className="absolute inset-0"
-            style={{ backgroundColor: style.color }}
-          />
-          
-          {/* Style name overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-2">
-            <span className="text-[10px] font-medium text-white/90 leading-tight">
-              {style.name}
-            </span>
-          </div>
-        </motion.button>
-      ))}
+    <div className="space-y-2">
+      <span className="text-xs text-muted-foreground font-medium">Choose your style:</span>
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2">
+        {styles.map((style) => {
+          const isActive = style.id === activeId;
+          return (
+            <motion.button
+              key={style.id}
+              onClick={() => onSelect(style.id)}
+              className={`
+                relative flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden
+                border-2 transition-all duration-200
+                ${isActive 
+                  ? "border-primary" 
+                  : "border-border hover:border-muted-foreground/30"
+                }
+              `}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              {/* Preview background */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center ${
+                  isActive ? 'bg-primary/20' : 'bg-card'
+                }`}
+              >
+                <span className="text-2xl">{style.previewEmoji}</span>
+              </div>
+              
+              {/* Style name overlay */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 pt-6">
+                <span className="text-[10px] font-medium text-white/90 leading-tight block truncate">
+                  {style.name}
+                </span>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
     </div>
   );
 };
