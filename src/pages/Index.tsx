@@ -22,7 +22,7 @@ const categories = [
   { id: "cat-products", name: "Cat Products" },
   { id: "pet-food", name: "Pet Food" },
   { id: "accessories", name: "Accessories" },
-  { id: "beds", name: "Beds & Furniture" },
+  { id: "beds", name: "Furniture" },
 ];
 
 // Style options
