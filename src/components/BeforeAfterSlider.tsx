@@ -1,42 +1,41 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Example {
-  id: number;
+  id: string;
   beforeColor: string;
   afterColor: string;
   beforeLabel: string;
   afterLabel: string;
+  styleName: string;
+  styleSubtitle: string;
 }
 
 interface BeforeAfterSliderProps {
   activeIndex: number;
   examples: Example[];
-  signupUrl?: string;
   onHover?: (isHovered: boolean) => void;
 }
 
-const BeforeAfterSlider = ({ 
-  activeIndex, 
-  examples, 
-  onHover 
+const BeforeAfterSlider = ({
+  activeIndex,
+  examples,
+  onHover,
 }: BeforeAfterSliderProps) => {
   const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = (e: React.MouseEvent | MouseEvent) => {
+  const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
-    
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const percentage = Math.max(5, Math.min(95, (x / rect.width) * 100));
     setSliderPosition(percentage);
   };
 
-  const handleTouchMove = (e: React.TouchEvent | TouchEvent) => {
+  const handleTouchMove = (e: React.TouchEvent) => {
     if (!containerRef.current) return;
-    
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.touches[0].clientX - rect.left;
     const percentage = Math.max(5, Math.min(95, (x / rect.width) * 100));
@@ -46,76 +45,87 @@ const BeforeAfterSlider = ({
   const currentExample = examples[activeIndex];
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full h-full overflow-hidden rounded-2xl glassmorphism cursor-ew-resize"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => onHover?.(true)}
-      onMouseLeave={() => onHover?.(false)}
-      onTouchMove={handleTouchMove}
-      onTouchStart={() => setIsDragging(true)}
-      onTouchEnd={() => setIsDragging(false)}
-    >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentExample.id}
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
-          {/* After (right/full) */}
-          <div
-            className="absolute inset-0 flex items-center justify-center"
-            style={{ backgroundColor: currentExample.afterColor }}
-          >
-            <span className="text-2xl font-semibold text-white/80 tracking-wider">
-              {currentExample.afterLabel}
-            </span>
-          </div>
-
-          {/* Before (left/clipped) */}
-          <div
-            className="absolute inset-0 flex items-center justify-center"
-            style={{
-              backgroundColor: currentExample.beforeColor,
-              clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
-            }}
-          >
-            <span className="text-2xl font-semibold text-white/80 tracking-wider">
-              {currentExample.beforeLabel}
-            </span>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Slider handle */}
-      <div
-        className="absolute top-0 bottom-0 w-1 bg-foreground/80 pointer-events-none z-10"
-        style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
+    <div className="relative">
+      {/* Style badge */}
+      <motion.div
+        className="absolute -top-3 left-4 z-20 px-3 py-1.5 rounded-full bg-card border border-border"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
       >
-        {/* Handle circle */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary border-4 border-foreground flex items-center justify-center"
-          animate={{
-            boxShadow: [
-              "0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2)",
-              "0 0 15px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.3)",
-              "0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2)",
-            ],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+        <span className="text-xs font-mono text-foreground">
+          {currentExample.styleName}
+          <span className="text-muted-foreground"> • </span>
+          <span className="text-muted-foreground">{currentExample.styleSubtitle}</span>
+        </span>
+      </motion.div>
+
+      {/* Main slider container */}
+      <div
+        ref={containerRef}
+        className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl surface-card cursor-ew-resize"
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => onHover?.(true)}
+        onMouseLeave={() => onHover?.(false)}
+        onTouchMove={handleTouchMove}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentExample.id}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            {/* After (full/right) */}
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ backgroundColor: currentExample.afterColor }}
+            >
+              <div className="text-center">
+                <span className="text-xl font-medium text-white/70 tracking-wider">
+                  {currentExample.afterLabel}
+                </span>
+                <p className="text-sm text-white/40 mt-1">Campaign Ready</p>
+              </div>
+            </div>
+
+            {/* Before (clipped/left) */}
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{
+                backgroundColor: currentExample.beforeColor,
+                clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
+              }}
+            >
+              <div className="text-center">
+                <span className="text-xl font-medium text-white/70 tracking-wider">
+                  {currentExample.beforeLabel}
+                </span>
+                <p className="text-sm text-white/40 mt-1">Original Shot</p>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Slider divider */}
+        <div
+          className="absolute top-0 bottom-0 w-0.5 bg-white/60 z-10"
+          style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
         >
-          <div className="flex gap-0.5">
-            <div className="w-0.5 h-4 bg-primary-foreground rounded-full" />
-            <div className="w-0.5 h-4 bg-primary-foreground rounded-full" />
-          </div>
-        </motion.div>
+          {/* Handle */}
+          <motion.div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white border border-white/20 flex items-center justify-center shadow-lg"
+            whileHover={{ scale: 1.1 }}
+            transition={{ duration: 0.15 }}
+          >
+            <div className="flex items-center gap-0.5">
+              <ChevronLeft className="w-2.5 h-2.5 text-gray-700" />
+              <ChevronRight className="w-2.5 h-2.5 text-gray-700" />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </div>
   );

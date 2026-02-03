@@ -1,18 +1,67 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import AnimatedDotGrid from "@/components/AnimatedDotGrid";
+import { Play } from "lucide-react";
+import TopBar from "@/components/TopBar";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import ExampleDots from "@/components/ExampleDots";
-import CTAButton from "@/components/CTAButton";
+import StyleSelector from "@/components/StyleSelector";
+import TrustStrip from "@/components/TrustStrip";
 
-const SIGNUP_URL = "#signup"; // Replace with actual signup URL
+const SIGNUP_URL = "#signup";
+
+const styles = [
+  { id: "lifestyle", name: "Lifestyle", color: "#8B7355" },
+  { id: "studio", name: "Studio Pro", color: "#4A4A4A" },
+  { id: "outdoor", name: "Outdoor", color: "#5B7C4A" },
+  { id: "holiday", name: "Holiday", color: "#8B4A5A" },
+  { id: "minimal", name: "Minimalist", color: "#E8E4DF" },
+];
 
 const examples = [
-  { id: 1, beforeColor: "#3B3B4F", afterColor: "#00F0FF", beforeLabel: "BEFORE", afterLabel: "AFTER" },
-  { id: 2, beforeColor: "#4A3B5F", afterColor: "#8B5CF6", beforeLabel: "BEFORE", afterLabel: "AFTER" },
-  { id: 3, beforeColor: "#3B4A4F", afterColor: "#10B981", beforeLabel: "BEFORE", afterLabel: "AFTER" },
-  { id: 4, beforeColor: "#4F3B3B", afterColor: "#F59E0B", beforeLabel: "BEFORE", afterLabel: "AFTER" },
-  { id: 5, beforeColor: "#3B3B5F", afterColor: "#EC4899", beforeLabel: "BEFORE", afterLabel: "AFTER" },
+  {
+    id: "lifestyle",
+    beforeColor: "#3D3D3D",
+    afterColor: "#C4956A",
+    beforeLabel: "BEFORE",
+    afterLabel: "AFTER",
+    styleName: "Lifestyle",
+    styleSubtitle: "Golden Hour",
+  },
+  {
+    id: "studio",
+    beforeColor: "#3D3D3D",
+    afterColor: "#2A2A2A",
+    beforeLabel: "BEFORE",
+    afterLabel: "AFTER",
+    styleName: "Studio Pro",
+    styleSubtitle: "Clean White",
+  },
+  {
+    id: "outdoor",
+    beforeColor: "#3D3D3D",
+    afterColor: "#4A6B3A",
+    beforeLabel: "BEFORE",
+    afterLabel: "AFTER",
+    styleName: "Outdoor",
+    styleSubtitle: "Natural Light",
+  },
+  {
+    id: "holiday",
+    beforeColor: "#3D3D3D",
+    afterColor: "#6B3A4A",
+    beforeLabel: "BEFORE",
+    afterLabel: "AFTER",
+    styleName: "Holiday",
+    styleSubtitle: "Festive Warm",
+  },
+  {
+    id: "minimal",
+    beforeColor: "#3D3D3D",
+    afterColor: "#D4CFC7",
+    beforeLabel: "BEFORE",
+    afterLabel: "AFTER",
+    styleName: "Minimalist",
+    styleSubtitle: "Soft Neutral",
+  },
 ];
 
 const Index = () => {
@@ -25,105 +74,111 @@ const Index = () => {
 
   useEffect(() => {
     if (isPaused) return;
-
     const interval = setInterval(nextExample, 4000);
     return () => clearInterval(interval);
   }, [isPaused, nextExample]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as const },
-    },
+  const handleGetStarted = () => {
+    window.location.href = SIGNUP_URL;
   };
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-background">
-      <AnimatedDotGrid />
+    <div className="relative min-h-screen lg:h-screen w-full overflow-hidden bg-background grain-overlay">
+      {/* Content wrapper above grain */}
+      <div className="relative z-10 h-full flex flex-col">
+        <TopBar onGetStarted={handleGetStarted} />
 
-      <div className="relative z-10 h-full flex flex-col lg:flex-row">
-        {/* Left Panel */}
-        <motion.div
-          className="flex-1 lg:w-[40%] lg:flex-none flex flex-col justify-center px-8 lg:px-16 py-12 lg:py-0"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Logo placeholder */}
-          <motion.div variants={itemVariants} className="mb-8 lg:mb-12">
-            <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center">
-              <div className="w-5 h-5 rounded bg-primary" />
-            </div>
-          </motion.div>
+        {/* Main content */}
+        <main className="flex-1 flex flex-col lg:flex-row px-6 lg:px-12 pb-6 lg:pb-12 gap-8 lg:gap-12">
+          {/* Left column */}
+          <div className="flex-1 lg:w-[45%] lg:flex-none flex flex-col justify-center">
+            {/* Headline */}
+            <motion.h1
+              className="mb-6"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <span className="block font-display text-4xl lg:text-6xl tracking-tighter text-foreground leading-[1.1]">
+                Turn product shots into
+              </span>
+              <span className="block font-display text-4xl lg:text-6xl tracking-tighter text-foreground leading-[1.1] font-medium">
+                campaign-ready visuals
+              </span>
+            </motion.h1>
 
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-3xl lg:text-5xl font-semibold text-foreground leading-tight mb-4 lg:mb-6"
+            {/* Subline */}
+            <motion.p
+              className="text-lg lg:text-xl text-muted-foreground max-w-lg mb-8 leading-relaxed"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Skip the photoshoot. Generate scroll-stopping pet product imagery
+              in seconds — styled, lit, and ready for your next campaign.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              className="flex flex-col sm:flex-row items-start gap-4 mb-10"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <a
+                href={SIGNUP_URL}
+                className="btn-primary-gradient text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:shadow-lg transition-shadow duration-200"
+              >
+                Transform your first image
+              </a>
+              <button className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-3">
+                <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center">
+                  <Play className="w-3 h-3 fill-current ml-0.5" />
+                </div>
+                <span className="text-sm font-medium">Watch it work</span>
+              </button>
+            </motion.div>
+
+            {/* Trust strip */}
+            <TrustStrip />
+          </div>
+
+          {/* Right column */}
+          <motion.div
+            className="flex-1 lg:w-[55%] lg:flex-none flex flex-col justify-center gap-4"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            Transform pet product photos with AI
-          </motion.h1>
-
-          {/* Subline */}
-          <motion.p
-            variants={itemVariants}
-            className="text-lg lg:text-xl text-muted-foreground mb-8 lg:mb-10"
-          >
-            Studio-quality images in seconds. No photoshoot required.
-          </motion.p>
-
-          {/* Example dots */}
-          <motion.div variants={itemVariants} className="mb-8 lg:mb-10">
-            <ExampleDots
-              activeIndex={activeIndex}
-              onSelect={setActiveIndex}
-              total={examples.length}
-            />
-          </motion.div>
-
-          {/* CTA Button */}
-          <motion.div variants={itemVariants} className="mb-4">
-            <CTAButton href={SIGNUP_URL}>Upload Your Image</CTAButton>
-          </motion.div>
-
-          {/* Trust line */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm text-muted-foreground"
-          >
-            No signup required • 3 transformations free
-          </motion.p>
-        </motion.div>
-
-        {/* Right Panel */}
-        <motion.div
-          className="flex-1 lg:w-[60%] lg:flex-none p-4 lg:p-8"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-        >
-          <div className="h-full min-h-[300px] lg:min-h-0">
             <BeforeAfterSlider
               activeIndex={activeIndex}
               examples={examples}
-              signupUrl={SIGNUP_URL}
               onHover={setIsPaused}
             />
-          </div>
-        </motion.div>
+
+            {/* Style selector */}
+            <div className="mt-2">
+              <StyleSelector
+                styles={styles}
+                activeIndex={activeIndex}
+                onSelect={setActiveIndex}
+              />
+            </div>
+          </motion.div>
+        </main>
+
+        {/* Footer line */}
+        <motion.footer
+          className="px-6 lg:px-12 py-4 border-t border-border"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+        >
+          <p className="text-xs text-muted-foreground text-center lg:text-left">
+            No signup required • First 3 transformations free • Results in ~10
+            seconds
+          </p>
+        </motion.footer>
       </div>
     </div>
   );
