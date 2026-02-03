@@ -30,7 +30,7 @@ const subscription = {
   features: [
     "Unlimited generations",
     "100 exports per month",
-    "Priority support",
+    "Priority workflow",
     "Cancel anytime",
   ],
 };
@@ -78,14 +78,16 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                         <Image className="w-3.5 h-3.5" />
                         {trialTier.exports} exports
                       </span>
-                      <span className="text-xs">Card required · Cancel anytime</span>
                     </div>
                   </div>
                 </div>
-                <button className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 whitespace-nowrap">
-                  Start Free Trial
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="flex flex-col items-end gap-1">
+                  <button className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 whitespace-nowrap">
+                    Start Free Trial
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs text-muted-foreground">Card required · Cancel anytime</span>
+                </div>
               </div>
             </div>
           </div>
@@ -117,7 +119,7 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                   </div>
                 </div>
                 <button className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 whitespace-nowrap">
-                  Subscribe Now
+                  Start for free
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
