@@ -5,6 +5,7 @@ interface Style {
   name: string;
   description: string;
   previewEmoji: string;
+  previewImage?: string;
 }
 
 interface StyleSelectorProps {
@@ -35,13 +36,21 @@ const StyleSelector = ({ styles, activeId, onSelect }: StyleSelectorProps) => {
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.98 }}
             >
-              {/* Preview background */}
+              {/* Preview background - show image if available, otherwise emoji */}
               <div
                 className={`absolute inset-0 flex items-center justify-center ${
-                  isActive ? 'bg-primary/10' : 'bg-muted/50'
+                  !style.previewImage && (isActive ? 'bg-primary/10' : 'bg-muted/50')
                 }`}
               >
-                <span className="text-2xl">{style.previewEmoji}</span>
+                {style.previewImage ? (
+                  <img 
+                    src={style.previewImage} 
+                    alt={style.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="text-2xl">{style.previewEmoji}</span>
+                )}
               </div>
               
               {/* Style name overlay */}
