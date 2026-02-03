@@ -10,6 +10,10 @@ import SocialProof from "@/components/SocialProof";
 import ObjectionBusters from "@/components/ObjectionBusters";
 import ExamplesModal from "@/components/ExamplesModal";
 
+// Import example images
+import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
+import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
+
 const SIGNUP_URL = "#signup";
 
 // Categories for pet products
@@ -33,11 +37,11 @@ const styles = [
 // Example transformations per category
 const examples = [
   // Dog Toys
-  { id: "dt-lifestyle", categoryId: "dog-toys", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Lifestyle", styleDetail: "Golden Hour" },
-  { id: "dt-studio", categoryId: "dog-toys", styleId: "studio", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Studio Pro", styleDetail: "Clean White" },
-  { id: "dt-outdoor", categoryId: "dog-toys", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Outdoor", styleDetail: "Natural Light" },
-  { id: "dt-seasonal", categoryId: "dog-toys", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Seasonal", styleDetail: "Holiday Warm" },
-  { id: "dt-minimal", categoryId: "dog-toys", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Minimal", styleDetail: "Soft Neutral" },
+  { id: "dt-lifestyle", categoryId: "dog-toys", styleId: "lifestyle", beforeImage: dogToySquirrelBefore, afterImage: dogToySquirrelAfter, productName: "Squirrel Plush Toy", styleName: "Lifestyle", styleDetail: "Golden Hour" },
+  { id: "dt-studio", categoryId: "dog-toys", styleId: "studio", beforeImage: "", afterImage: "", productName: "Squirrel Plush Toy", styleName: "Studio Pro", styleDetail: "Clean White" },
+  { id: "dt-outdoor", categoryId: "dog-toys", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Squirrel Plush Toy", styleName: "Outdoor", styleDetail: "Natural Light" },
+  { id: "dt-seasonal", categoryId: "dog-toys", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Squirrel Plush Toy", styleName: "Seasonal", styleDetail: "Holiday Warm" },
+  { id: "dt-minimal", categoryId: "dog-toys", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Squirrel Plush Toy", styleName: "Minimal", styleDetail: "Soft Neutral" },
   // Cat Products
   { id: "cp-lifestyle", categoryId: "cat-products", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Lifestyle", styleDetail: "Modern Apartment" },
   { id: "cp-studio", categoryId: "cat-products", styleId: "studio", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Studio Pro", styleDetail: "Dramatic Lighting" },
