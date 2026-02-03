@@ -204,10 +204,7 @@ const Index = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.5 }}
         >
-          <div className="flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">
-              No signup required • First 3 transformations free • Results in ~10 seconds
-            </p>
+          <div className="flex items-center justify-end">
             <div className="flex items-center gap-4">
               <Link 
                 to="/privacy" 
