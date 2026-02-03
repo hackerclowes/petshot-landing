@@ -38,15 +38,15 @@ const StyleSelector = ({ styles, activeId, onSelect }: StyleSelectorProps) => {
               {/* Preview background */}
               <div
                 className={`absolute inset-0 flex items-center justify-center ${
-                  isActive ? 'bg-primary/20' : 'bg-card'
+                  isActive ? 'bg-primary/10' : 'bg-muted/50'
                 }`}
               >
                 <span className="text-2xl">{style.previewEmoji}</span>
               </div>
               
               {/* Style name overlay */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 pt-6">
-                <span className="text-[10px] font-medium text-white/90 leading-tight block truncate">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent p-2 pt-6">
+                <span className="text-[10px] font-medium text-background leading-tight block truncate">
                   {style.name}
                 </span>
               </div>

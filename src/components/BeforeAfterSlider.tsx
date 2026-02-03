@@ -106,7 +106,7 @@ const BeforeAfterSlider = ({
       {/* Main slider container */}
       <div
         ref={containerRef}
-        className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl surface-card cursor-ew-resize"
+        className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl surface-card cursor-ew-resize"
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => {
@@ -128,7 +128,7 @@ const BeforeAfterSlider = ({
             <div
               className="absolute inset-0 flex items-center justify-center"
               style={{ 
-                background: `linear-gradient(135deg, hsl(18 78% 25%) 0%, hsl(38 50% 20%) 100%)` 
+                background: `linear-gradient(135deg, hsl(145 22% 40%) 0%, hsl(145 30% 50%) 100%)` 
               }}
             >
               <div className="text-center">
@@ -144,16 +144,16 @@ const BeforeAfterSlider = ({
             <div
               className="absolute inset-0 flex items-center justify-center"
               style={{
-                background: `linear-gradient(135deg, #1a1a1c 0%, #252528 100%)`,
+                background: `linear-gradient(135deg, hsl(30 10% 94%) 0%, hsl(30 20% 90%) 100%)`,
                 clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
               }}
             >
               <div className="text-center">
                 <div className="text-6xl mb-4">📦</div>
-                <span className="text-lg font-medium text-white/80 tracking-wider">
+                <span className="text-lg font-medium text-foreground/70 tracking-wider">
                   BEFORE
                 </span>
-                <p className="text-sm text-white/50 mt-1">{currentExample.productName}</p>
+                <p className="text-sm text-muted-foreground mt-1">{currentExample.productName}</p>
               </div>
             </div>
           </motion.div>
@@ -161,30 +161,30 @@ const BeforeAfterSlider = ({
 
         {/* Slider divider */}
         <div
-          className="absolute top-0 bottom-0 w-0.5 bg-white/40 z-10"
+          className="absolute top-0 bottom-0 w-0.5 bg-foreground/20 z-10"
           style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
         >
           {/* Handle */}
           <motion.div
-            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-card border-2 border-white/60 flex items-center justify-center shadow-lg ${isIdle ? 'animate-gentle-pulse' : ''}`}
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card border-2 border-border flex items-center justify-center shadow-lg ${isIdle ? 'animate-gentle-pulse' : ''}`}
             whileHover={{ scale: 1.1 }}
             transition={{ duration: 0.15 }}
           >
             <div className="flex items-center gap-0.5">
-              <ChevronLeft className="w-3 h-3 text-white/80" />
-              <ChevronRight className="w-3 h-3 text-white/80" />
+              <ChevronLeft className="w-3 h-3 text-muted-foreground" />
+              <ChevronRight className="w-3 h-3 text-muted-foreground" />
             </div>
           </motion.div>
         </div>
 
         {/* Corner labels */}
         <div className="absolute top-4 left-4 z-10">
-          <span className="text-[10px] uppercase tracking-wider text-white/40 font-medium">
+          <span className="text-[10px] uppercase tracking-wider text-foreground/40 font-medium">
             Before
           </span>
         </div>
         <div className="absolute top-4 right-4 z-10">
-          <span className="text-[10px] uppercase tracking-wider text-white/40 font-medium">
+          <span className="text-[10px] uppercase tracking-wider text-white/50 font-medium">
             After
           </span>
         </div>
