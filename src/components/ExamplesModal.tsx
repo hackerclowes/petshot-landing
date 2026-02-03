@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+// Import real example images
+import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
+import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
 
 interface ExampleItem {
   id: string;
@@ -17,9 +21,9 @@ interface ExampleItem {
   afterImage: string;
 }
 
-// Placeholder examples - ready for real images
+// Examples with real and placeholder images
 const exampleItems: ExampleItem[] = [
-  { id: "1", category: "Dog Products", productName: "Squeaky Ball Toy", styleName: "Lifestyle", beforeImage: "", afterImage: "" },
+  { id: "1", category: "Dog Products", productName: "Squirrel Plush Toy", styleName: "Lifestyle", beforeImage: dogToySquirrelBefore, afterImage: dogToySquirrelAfter },
   { id: "2", category: "Dog Products", productName: "Rope Tug Toy", styleName: "Studio Pro", beforeImage: "", afterImage: "" },
   { id: "3", category: "Dog Products", productName: "Plush Dog Toy", styleName: "Outdoor", beforeImage: "", afterImage: "" },
   { id: "4", category: "Cat Products", productName: "Cat Scratcher", styleName: "Minimal", beforeImage: "", afterImage: "" },
@@ -118,35 +122,55 @@ const ExamplesModal = ({ open, onOpenChange }: ExamplesModalProps) => {
                       onMouseMove={handleSliderMove}
                     >
                       {/* After (background) */}
-                      <div 
-                        className="absolute inset-0 flex items-center justify-center"
-                        style={{ background: 'linear-gradient(135deg, hsl(145 22% 40%) 0%, hsl(145 30% 50%) 100%)' }}
-                      >
-                        <div className="text-center">
-                          <div className="text-6xl mb-4">🐕</div>
-                          <span className="text-lg font-medium text-white/90">AFTER</span>
-                          <p className="text-sm text-white/60 mt-1">{expandedExample.styleName}</p>
-                        </div>
+                      <div className="absolute inset-0">
+                        {expandedExample.afterImage ? (
+                          <img 
+                            src={expandedExample.afterImage} 
+                            alt={`${expandedExample.productName} - After`}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div 
+                            className="w-full h-full flex items-center justify-center"
+                            style={{ background: 'linear-gradient(135deg, hsl(145 22% 40%) 0%, hsl(145 30% 50%) 100%)' }}
+                          >
+                            <div className="text-center">
+                              <div className="text-6xl mb-4">🐕</div>
+                              <span className="text-lg font-medium text-white/90">AFTER</span>
+                              <p className="text-sm text-white/60 mt-1">{expandedExample.styleName}</p>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Before (clipped) */}
                       <div 
-                        className="absolute inset-0 flex items-center justify-center"
-                        style={{ 
-                          background: 'linear-gradient(135deg, hsl(30 10% 94%) 0%, hsl(30 20% 92%) 100%)',
-                          clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`
-                        }}
+                        className="absolute inset-0"
+                        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
                       >
-                        <div className="text-center">
-                          <div className="text-6xl mb-4">📦</div>
-                          <span className="text-lg font-medium text-foreground/80">BEFORE</span>
-                          <p className="text-sm text-muted-foreground mt-1">{expandedExample.productName}</p>
-                        </div>
+                        {expandedExample.beforeImage ? (
+                          <img 
+                            src={expandedExample.beforeImage} 
+                            alt={`${expandedExample.productName} - Before`}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div 
+                            className="w-full h-full flex items-center justify-center"
+                            style={{ background: 'linear-gradient(135deg, hsl(30 10% 94%) 0%, hsl(30 20% 92%) 100%)' }}
+                          >
+                            <div className="text-center">
+                              <div className="text-6xl mb-4">📦</div>
+                              <span className="text-lg font-medium text-foreground/80">BEFORE</span>
+                              <p className="text-sm text-muted-foreground mt-1">{expandedExample.productName}</p>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Slider line */}
                       <div 
-                        className="absolute top-0 bottom-0 w-0.5 bg-foreground/30"
+                        className="absolute top-0 bottom-0 w-0.5 bg-white/50"
                         style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
                       >
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card border-2 border-border flex items-center justify-center shadow-lg">
@@ -159,10 +183,10 @@ const ExamplesModal = ({ open, onOpenChange }: ExamplesModalProps) => {
 
                       {/* Labels */}
                       <div className="absolute top-4 left-4">
-                        <span className="text-[10px] uppercase tracking-wider text-foreground/50 font-medium">Before</span>
+                        <span className="px-2 py-1 rounded bg-black/30 backdrop-blur-sm text-[10px] uppercase tracking-wider text-white font-medium">Before</span>
                       </div>
                       <div className="absolute top-4 right-4">
-                        <span className="text-[10px] uppercase tracking-wider text-white/50 font-medium">After</span>
+                        <span className="px-2 py-1 rounded bg-black/30 backdrop-blur-sm text-[10px] uppercase tracking-wider text-white font-medium">After</span>
                       </div>
                     </div>
 
@@ -195,25 +219,45 @@ const ExamplesModal = ({ open, onOpenChange }: ExamplesModalProps) => {
                     {/* Stacked before/after preview */}
                     <div className="flex flex-col">
                       {/* Before */}
-                      <div 
-                        className="aspect-[4/3] flex items-center justify-center border-b border-border"
-                        style={{ background: 'linear-gradient(135deg, hsl(30 10% 96%) 0%, hsl(30 20% 94%) 100%)' }}
-                      >
-                        <div className="text-center">
-                          <div className="text-3xl mb-1">📦</div>
-                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Before</span>
-                        </div>
+                      <div className="aspect-[4/3] border-b border-border overflow-hidden">
+                        {example.beforeImage ? (
+                          <img 
+                            src={example.beforeImage} 
+                            alt={`${example.productName} - Before`}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div 
+                            className="w-full h-full flex items-center justify-center"
+                            style={{ background: 'linear-gradient(135deg, hsl(30 10% 96%) 0%, hsl(30 20% 94%) 100%)' }}
+                          >
+                            <div className="text-center">
+                              <div className="text-3xl mb-1">📦</div>
+                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Before</span>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* After */}
-                      <div 
-                        className="aspect-[4/3] flex items-center justify-center"
-                        style={{ background: 'linear-gradient(135deg, hsl(145 22% 45%) 0%, hsl(145 30% 55%) 100%)' }}
-                      >
-                        <div className="text-center">
-                          <div className="text-3xl mb-1">🐕</div>
-                          <span className="text-[10px] uppercase tracking-wider text-white/80 font-medium">After</span>
-                        </div>
+                      <div className="aspect-[4/3] overflow-hidden">
+                        {example.afterImage ? (
+                          <img 
+                            src={example.afterImage} 
+                            alt={`${example.productName} - After`}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div 
+                            className="w-full h-full flex items-center justify-center"
+                            style={{ background: 'linear-gradient(135deg, hsl(145 22% 45%) 0%, hsl(145 30% 55%) 100%)' }}
+                          >
+                            <div className="text-center">
+                              <div className="text-3xl mb-1">🐕</div>
+                              <span className="text-[10px] uppercase tracking-wider text-white/80 font-medium">After</span>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
 
