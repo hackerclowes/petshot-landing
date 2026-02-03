@@ -9,6 +9,7 @@ import CategoryTabs from "@/components/CategoryTabs";
 import SocialProof from "@/components/SocialProof";
 import ObjectionBusters from "@/components/ObjectionBusters";
 import ExamplesModal from "@/components/ExamplesModal";
+import PricingModal from "@/components/PricingModal";
 
 // Import example images
 import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
@@ -74,6 +75,7 @@ const Index = () => {
   const [activeCategoryId, setActiveCategoryId] = useState("dog-toys");
   const [activeStyleId, setActiveStyleId] = useState("lifestyle");
   const [isExamplesOpen, setIsExamplesOpen] = useState(false);
+  const [isPricingOpen, setIsPricingOpen] = useState(false);
 
   // Get examples for current category
   const categoryExamples = examples.filter((e) => e.categoryId === activeCategoryId);
@@ -109,6 +111,7 @@ const Index = () => {
         <TopBar 
           onGetStarted={handleGetStarted} 
           onExamplesClick={() => setIsExamplesOpen(true)}
+          onPricingClick={() => setIsPricingOpen(true)}
         />
 
         {/* Main content */}
@@ -229,6 +232,12 @@ const Index = () => {
       <ExamplesModal 
         open={isExamplesOpen} 
         onOpenChange={setIsExamplesOpen} 
+      />
+
+      {/* Pricing Modal */}
+      <PricingModal
+        open={isPricingOpen}
+        onOpenChange={setIsPricingOpen}
       />
     </div>
   );
