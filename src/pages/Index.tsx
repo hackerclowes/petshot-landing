@@ -1,86 +1,89 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Upload } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import StyleSelector from "@/components/StyleSelector";
-import TrustStrip from "@/components/TrustStrip";
+import CategoryTabs from "@/components/CategoryTabs";
+import SocialProof from "@/components/SocialProof";
+import ObjectionBusters from "@/components/ObjectionBusters";
 
 const SIGNUP_URL = "#signup";
 
-const styles = [
-  { id: "lifestyle", name: "Lifestyle", color: "#8B7355" },
-  { id: "studio", name: "Studio Pro", color: "#4A4A4A" },
-  { id: "outdoor", name: "Outdoor", color: "#5B7C4A" },
-  { id: "holiday", name: "Holiday", color: "#8B4A5A" },
-  { id: "minimal", name: "Minimalist", color: "#E8E4DF" },
+// Categories for pet products
+const categories = [
+  { id: "dog-toys", name: "Dog Toys" },
+  { id: "cat-products", name: "Cat Products" },
+  { id: "pet-food", name: "Pet Food" },
+  { id: "accessories", name: "Accessories" },
+  { id: "beds", name: "Beds & Furniture" },
 ];
 
+// Style options
+const styles = [
+  { id: "lifestyle", name: "Lifestyle", description: "Home setting with pet", previewEmoji: "🏠" },
+  { id: "studio", name: "Studio Pro", description: "Dramatic lighting", previewEmoji: "📸" },
+  { id: "outdoor", name: "Outdoor", description: "Natural daylight", previewEmoji: "🌿" },
+  { id: "seasonal", name: "Seasonal", description: "Holiday themed", previewEmoji: "🎄" },
+  { id: "minimal", name: "Minimal", description: "Clean editorial", previewEmoji: "✨" },
+];
+
+// Example transformations per category
 const examples = [
-  {
-    id: "lifestyle",
-    beforeColor: "#3D3D3D",
-    afterColor: "#C4956A",
-    beforeLabel: "BEFORE",
-    afterLabel: "AFTER",
-    styleName: "Lifestyle",
-    styleSubtitle: "Golden Hour",
-  },
-  {
-    id: "studio",
-    beforeColor: "#3D3D3D",
-    afterColor: "#2A2A2A",
-    beforeLabel: "BEFORE",
-    afterLabel: "AFTER",
-    styleName: "Studio Pro",
-    styleSubtitle: "Clean White",
-  },
-  {
-    id: "outdoor",
-    beforeColor: "#3D3D3D",
-    afterColor: "#4A6B3A",
-    beforeLabel: "BEFORE",
-    afterLabel: "AFTER",
-    styleName: "Outdoor",
-    styleSubtitle: "Natural Light",
-  },
-  {
-    id: "holiday",
-    beforeColor: "#3D3D3D",
-    afterColor: "#6B3A4A",
-    beforeLabel: "BEFORE",
-    afterLabel: "AFTER",
-    styleName: "Holiday",
-    styleSubtitle: "Festive Warm",
-  },
-  {
-    id: "minimal",
-    beforeColor: "#3D3D3D",
-    afterColor: "#D4CFC7",
-    beforeLabel: "BEFORE",
-    afterLabel: "AFTER",
-    styleName: "Minimalist",
-    styleSubtitle: "Soft Neutral",
-  },
+  // Dog Toys
+  { id: "dt-lifestyle", categoryId: "dog-toys", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Lifestyle", styleDetail: "Golden Hour" },
+  { id: "dt-studio", categoryId: "dog-toys", styleId: "studio", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Studio Pro", styleDetail: "Clean White" },
+  { id: "dt-outdoor", categoryId: "dog-toys", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Outdoor", styleDetail: "Natural Light" },
+  { id: "dt-seasonal", categoryId: "dog-toys", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Seasonal", styleDetail: "Holiday Warm" },
+  { id: "dt-minimal", categoryId: "dog-toys", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Squeaky Dog Toy", styleName: "Minimal", styleDetail: "Soft Neutral" },
+  // Cat Products
+  { id: "cp-lifestyle", categoryId: "cat-products", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Lifestyle", styleDetail: "Modern Apartment" },
+  { id: "cp-studio", categoryId: "cat-products", styleId: "studio", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Studio Pro", styleDetail: "Dramatic Lighting" },
+  { id: "cp-outdoor", categoryId: "cat-products", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Outdoor", styleDetail: "Garden Scene" },
+  { id: "cp-seasonal", categoryId: "cat-products", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Seasonal", styleDetail: "Cozy Winter" },
+  { id: "cp-minimal", categoryId: "cat-products", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Minimal", styleDetail: "Clean Lines" },
+  // Pet Food
+  { id: "pf-lifestyle", categoryId: "pet-food", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Lifestyle", styleDetail: "Kitchen Setting" },
+  { id: "pf-studio", categoryId: "pet-food", styleId: "studio", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Studio Pro", styleDetail: "Ingredient Spread" },
+  { id: "pf-outdoor", categoryId: "pet-food", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Outdoor", styleDetail: "Farm Fresh" },
+  { id: "pf-seasonal", categoryId: "pet-food", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Seasonal", styleDetail: "Thanksgiving" },
+  { id: "pf-minimal", categoryId: "pet-food", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Minimal", styleDetail: "Pure & Simple" },
+  // Accessories
+  { id: "ac-lifestyle", categoryId: "accessories", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Lifestyle", styleDetail: "Park Walk" },
+  { id: "ac-studio", categoryId: "accessories", styleId: "studio", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Studio Pro", styleDetail: "Product Focus" },
+  { id: "ac-outdoor", categoryId: "accessories", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Outdoor", styleDetail: "Trail Adventure" },
+  { id: "ac-seasonal", categoryId: "accessories", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Seasonal", styleDetail: "Spring Bloom" },
+  { id: "ac-minimal", categoryId: "accessories", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Minimal", styleDetail: "Flatlay" },
+  // Beds
+  { id: "bd-lifestyle", categoryId: "beds", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Lifestyle", styleDetail: "Cozy Corner" },
+  { id: "bd-studio", categoryId: "beds", styleId: "studio", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Studio Pro", styleDetail: "Clean Studio" },
+  { id: "bd-outdoor", categoryId: "beds", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Outdoor", styleDetail: "Patio Setting" },
+  { id: "bd-seasonal", categoryId: "beds", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Seasonal", styleDetail: "Winter Cozy" },
+  { id: "bd-minimal", categoryId: "beds", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Minimal", styleDetail: "Scandinavian" },
 ];
 
 const Index = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [activeCategoryId, setActiveCategoryId] = useState("dog-toys");
+  const [activeStyleId, setActiveStyleId] = useState("lifestyle");
 
-  const nextExample = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % examples.length);
-  }, []);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(nextExample, 4000);
-    return () => clearInterval(interval);
-  }, [isPaused, nextExample]);
+  // Get examples for current category
+  const categoryExamples = examples.filter((e) => e.categoryId === activeCategoryId);
+  
+  // Get active example based on category and style
+  const activeExampleId = `${activeCategoryId.split('-').map(w => w[0]).join('')}-${activeStyleId}`;
+  const activeExample = categoryExamples.find((e) => e.styleId === activeStyleId) || categoryExamples[0];
 
   const handleGetStarted = () => {
     window.location.href = SIGNUP_URL;
+  };
+
+  const handleCategoryChange = (categoryId: string) => {
+    setActiveCategoryId(categoryId);
+  };
+
+  const handleStyleChange = (styleId: string) => {
+    setActiveStyleId(styleId);
   };
 
   return (
@@ -90,85 +93,94 @@ const Index = () => {
         <TopBar onGetStarted={handleGetStarted} />
 
         {/* Main content */}
-        <main className="flex-1 flex flex-col lg:flex-row px-6 lg:px-12 pb-6 lg:pb-12 gap-8 lg:gap-12">
-          {/* Left column */}
-          <div className="flex-1 lg:w-[45%] lg:flex-none flex flex-col justify-center">
+        <main className="flex-1 flex flex-col lg:flex-row px-6 lg:px-12 pb-6 lg:pb-8 gap-8 lg:gap-12 overflow-y-auto lg:overflow-hidden">
+          {/* Left column - Copy */}
+          <div className="flex-1 lg:w-[45%] lg:flex-none flex flex-col justify-center py-4 lg:py-0">
             {/* Headline */}
             <motion.h1
-              className="mb-6"
+              className="mb-5"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <span className="block font-display text-4xl lg:text-6xl tracking-tighter text-foreground leading-[1.1]">
-                Turn product shots into
+              <span className="block font-display text-4xl lg:text-[56px] tracking-tighter text-foreground leading-[1.1]">
+                The AI photo studio
               </span>
-              <span className="block font-display text-4xl lg:text-6xl tracking-tighter text-foreground leading-[1.1] font-medium">
-                campaign-ready visuals
+              <span className="block font-display text-4xl lg:text-[56px] tracking-tighter text-foreground leading-[1.1] font-semibold">
+                built for pet brands
               </span>
             </motion.h1>
 
-            {/* Subline */}
+            {/* Subheadline */}
             <motion.p
-              className="text-lg lg:text-xl text-muted-foreground max-w-lg mb-8 leading-relaxed"
+              className="text-lg lg:text-xl text-muted-foreground max-w-lg mb-6 leading-relaxed"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Skip the photoshoot. Generate scroll-stopping pet product imagery
-              in seconds — styled, lit, and ready for your next campaign.
+              Turn basic product shots into scroll-stopping campaign visuals. 
+              Photorealistic results in 10 seconds — no photographer, no studio, no hassle.
             </motion.p>
+
+            {/* Objection busters */}
+            <ObjectionBusters className="mb-6" />
 
             {/* CTAs */}
             <motion.div
-              className="flex flex-col sm:flex-row items-start gap-4 mb-10"
+              className="flex flex-col sm:flex-row items-start gap-3 mb-8"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
             >
               <a
-                href={SIGNUP_URL}
-                className="btn-primary-gradient text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:shadow-lg transition-shadow duration-200"
+                href="#examples"
+                className="btn-primary-gradient text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:shadow-lg hover:shadow-primary/20 transition-all duration-200"
               >
-                Transform your first image
+                See it in action
               </a>
-              <button className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200 py-3">
-                <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center">
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </div>
-                <span className="text-sm font-medium">Watch it work</span>
+              <button className="flex items-center gap-2 px-5 py-3 rounded-xl border border-border hover:border-muted-foreground/30 hover:bg-card/50 transition-all duration-200">
+                <Upload className="w-4 h-4" />
+                <span className="text-sm font-medium">Upload your product</span>
               </button>
             </motion.div>
 
-            {/* Trust strip */}
-            <TrustStrip />
+            {/* Social proof */}
+            <SocialProof />
           </div>
 
-          {/* Right column */}
+          {/* Right column - Interactive Demo */}
           <motion.div
             className="flex-1 lg:w-[55%] lg:flex-none flex flex-col justify-center gap-4"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
+            {/* Category tabs */}
+            <CategoryTabs
+              categories={categories}
+              activeId={activeCategoryId}
+              onSelect={handleCategoryChange}
+            />
+
+            {/* Before/After slider */}
             <BeforeAfterSlider
-              activeIndex={activeIndex}
-              examples={examples}
-              onHover={setIsPaused}
+              examples={categoryExamples}
+              activeExampleId={activeExample.id}
+              autoPlay={false}
             />
 
             {/* Style selector */}
             <div className="mt-2">
               <StyleSelector
                 styles={styles}
-                activeIndex={activeIndex}
-                onSelect={setActiveIndex}
+                activeId={activeStyleId}
+                onSelect={handleStyleChange}
               />
             </div>
           </motion.div>
         </main>
 
-        {/* Footer line */}
+        {/* Footer */}
         <motion.footer
           className="px-6 lg:px-12 py-4 border-t border-border"
           initial={{ opacity: 0 }}
@@ -177,8 +189,7 @@ const Index = () => {
         >
           <div className="flex items-center justify-between">
             <p className="text-xs text-muted-foreground">
-              No signup required • First 3 transformations free • Results in ~10
-              seconds
+              No signup required • First 3 transformations free • Results in ~10 seconds
             </p>
             <div className="flex items-center gap-4">
               <Link 
