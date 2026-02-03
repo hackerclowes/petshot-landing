@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import TopBar from "@/components/TopBar";
@@ -174,10 +175,26 @@ const Index = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.5 }}
         >
-          <p className="text-xs text-muted-foreground text-center lg:text-left">
-            No signup required • First 3 transformations free • Results in ~10
-            seconds
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="text-xs text-muted-foreground">
+              No signup required • First 3 transformations free • Results in ~10
+              seconds
+            </p>
+            <div className="flex items-center gap-4">
+              <Link 
+                to="/privacy" 
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Privacy
+              </Link>
+              <Link 
+                to="/terms" 
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Terms
+              </Link>
+            </div>
+          </div>
         </motion.footer>
       </div>
     </div>
