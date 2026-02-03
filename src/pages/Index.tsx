@@ -155,14 +155,16 @@ const Index = () => {
               transition={{ duration: 0.5, delay: 0.5 }}
             >
               <button
-                onClick={() => setIsExamplesOpen(true)}
+                onClick={handleGetStarted}
                 className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium text-base hover:bg-primary/90 transition-all duration-200"
               >
-                See it in action
+                Start free trial
               </button>
-              <button className="flex items-center gap-2 px-5 py-3 rounded-xl border border-border hover:border-primary/30 hover:bg-muted/50 transition-all duration-200">
-                <Upload className="w-4 h-4" />
-                <span className="text-sm font-medium">Upload your product</span>
+              <button 
+                onClick={() => setIsExamplesOpen(true)}
+                className="px-5 py-3 rounded-xl border border-border hover:border-primary/30 hover:bg-muted/50 transition-all duration-200 text-sm font-medium"
+              >
+                See Examples
               </button>
             </motion.div>
 
