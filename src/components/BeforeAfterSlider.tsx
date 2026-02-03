@@ -190,12 +190,9 @@ const BeforeAfterSlider = ({
         </div>
       </div>
 
-      {/* Bottom captions */}
-      <div className="flex justify-between mt-3 px-1">
+      {/* Bottom caption */}
+      <div className="mt-3 px-1">
         <span className="text-xs text-muted-foreground">{currentExample.productName}</span>
-        <span className="text-xs text-muted-foreground">
-          {currentExample.styleName} • {currentExample.styleDetail}
-        </span>
       </div>
     </div>
   );
