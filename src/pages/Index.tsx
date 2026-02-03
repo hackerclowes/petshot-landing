@@ -13,6 +13,8 @@ import ExamplesModal from "@/components/ExamplesModal";
 // Import example images
 import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
 import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
+import petFoodBefore from "@/assets/examples/pet-food-before.jpeg";
+import petFoodAfter from "@/assets/examples/pet-food-after.jpeg";
 
 const SIGNUP_URL = "#signup";
 
@@ -49,7 +51,7 @@ const examples = [
   { id: "cp-seasonal", categoryId: "cat-products", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Seasonal", styleDetail: "Cozy Winter" },
   { id: "cp-minimal", categoryId: "cat-products", styleId: "minimal", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Minimal", styleDetail: "Clean Lines" },
   // Pet Food
-  { id: "pf-lifestyle", categoryId: "pet-food", styleId: "lifestyle", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Lifestyle", styleDetail: "Kitchen Setting" },
+  { id: "pf-lifestyle", categoryId: "pet-food", styleId: "lifestyle", beforeImage: petFoodBefore, afterImage: petFoodAfter, productName: "Premium Kibble", styleName: "Lifestyle", styleDetail: "Kitchen Setting" },
   { id: "pf-studio", categoryId: "pet-food", styleId: "studio", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Studio Pro", styleDetail: "Ingredient Spread" },
   { id: "pf-outdoor", categoryId: "pet-food", styleId: "outdoor", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Outdoor", styleDetail: "Farm Fresh" },
   { id: "pf-seasonal", categoryId: "pet-food", styleId: "seasonal", beforeImage: "", afterImage: "", productName: "Premium Kibble", styleName: "Seasonal", styleDetail: "Thanksgiving" },
