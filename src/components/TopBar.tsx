@@ -16,11 +16,10 @@ const TopBar = ({ onGetStarted, onExamplesClick }: TopBarProps) => {
     >
       {/* Logo */}
       <Link to="/" className="flex items-center gap-1.5 group">
-        <span className="font-display text-xl font-semibold tracking-tight text-foreground">
-          xShot
+        <span className="text-base font-medium tracking-tight text-muted-foreground">
+          xShot<span className="text-muted-foreground/60">.ai</span>
         </span>
-        <span className="font-mono text-sm text-muted-foreground">.ai</span>
-        <span className="ml-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+        <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
           🐾 pets
         </span>
       </Link>
