@@ -105,7 +105,7 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                         <Image className="w-3.5 h-3.5" />
                         {trialTier.exports} high-res exports
                       </span>
-                      <span className="text-xs">No card required</span>
+                      <span className="text-xs">Card required · Cancel anytime</span>
                     </div>
                   </div>
                 </div>
@@ -183,7 +183,7 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                         )}
                       </motion.div>
                     </AnimatePresence>
-                    {hasSubscription && (
+                    {hasSubscription ? (
                       <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -191,6 +191,10 @@ const PricingModal = ({ open, onOpenChange }: PricingModalProps) => {
                       >
                         Member price
                       </motion.p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground mt-1">
+                        One-time purchase
+                      </p>
                     )}
                   </div>
 
