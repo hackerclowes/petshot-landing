@@ -89,21 +89,7 @@ const BeforeAfterSlider = ({
 
   return (
     <div className="relative">
-      {/* Style badge */}
-      <motion.div
-        className="absolute -top-3 left-4 z-20 px-3 py-1.5 rounded-lg bg-card border border-border"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
-        <span className="text-xs font-medium text-foreground">
-          {currentExample.styleName}
-          <span className="text-muted-foreground"> • </span>
-          <span className="text-muted-foreground">{currentExample.styleDetail}</span>
-        </span>
-      </motion.div>
-
-      {/* Main slider container */}
+{/* Main slider container */}
       <div
         ref={containerRef}
         className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl surface-card cursor-ew-resize"

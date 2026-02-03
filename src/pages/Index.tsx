@@ -79,6 +79,15 @@ const Index = () => {
   // Get active example based on category and style
   const activeExample = categoryExamples.find((e) => e.styleId === activeStyleId) || categoryExamples[0];
 
+  // Create styles with preview images from current category
+  const stylesWithPreviews = styles.map(style => {
+    const matchingExample = categoryExamples.find(e => e.styleId === style.id);
+    return {
+      ...style,
+      previewImage: matchingExample?.afterImage || ""
+    };
+  });
+
   const handleGetStarted = () => {
     window.location.href = SIGNUP_URL;
   };
@@ -179,8 +188,8 @@ const Index = () => {
 
             {/* Style selector */}
             <div className="mt-2">
-              <StyleSelector
-                styles={styles}
+            <StyleSelector
+                styles={stylesWithPreviews}
                 activeId={activeStyleId}
                 onSelect={handleStyleChange}
               />
