@@ -1,98 +1,149 @@
 
 
-# UI Refinement: Remove Eyebrow & Dynamic Style Thumbnails
+# Rebrand: xShot.ai Pets Logo Concepts
 
-## Overview
+## Brand Context
 
-Two focused changes to clean up the showcase area and make the style selector more compelling by showing actual example images.
+**Main brand:** xShot.ai (product photography AI platform)
+**Sub-brand:** pets.xshot.ai (pet product vertical)
+
+The logo needs to:
+1. Clearly show the xShot.ai parent brand
+2. Indicate this is the "pets" vertical
+3. Feel premium, modern, and aligned with the warm cream/sage green palette
 
 ---
 
-## 1. Remove the Eyebrow Badge
+## Logo Concept Options
 
-The floating badge showing "Lifestyle • Golden Hour" above the slider is redundant since the same information appears in the bottom caption and the style selector.
+### Option A: Badge Style
+The main "xShot" wordmark with a small "pets" badge/flag attached.
 
-### File: `src/components/BeforeAfterSlider.tsx`
-
-**Remove lines 92-104:**
-```tsx
-{/* Style badge */}
-<motion.div
-  className="absolute -top-3 left-4 z-20 px-3 py-1.5 rounded-lg bg-card border border-border"
-  ...
->
-  ...
-</motion.div>
+```
+┌─────────────────────────────┐
+│  [X]  xShot   ┌─────┐       │
+│               │pets │       │
+│               └─────┘       │
+└─────────────────────────────┘
 ```
 
-This keeps the slider cleaner and avoids visual duplication.
+- "xShot" in bold display font (Fraunces)
+- Small rounded badge with "pets" in lowercase
+- Badge uses the sage green accent color
+- Optional paw print icon in the [X] mark
 
 ---
 
-## 2. Dynamic Style Thumbnails
+### Option B: Stacked with Icon
+Logo icon (stylized X with paw print) + stacked text.
 
-Update the StyleSelector to show the "after" image from the current category for each style, instead of using emoji placeholders.
-
-### Current Behavior
-- Each style shows a static emoji (🏠, 📸, 🌿, etc.)
-- Same emoji regardless of which category is selected
-
-### New Behavior
-- When "Dog Toys" is selected and "Lifestyle" has an after image, show that image as the thumbnail
-- Fall back to emoji when no image is available for that category/style combo
-- Thumbnails update when switching categories
-
-### Technical Changes
-
-**File: `src/components/StyleSelector.tsx`**
-
-1. Add `previewImage?: string` to the Style interface
-2. Update component to accept optional preview images per style
-3. Render `<img>` when `previewImage` exists, otherwise show emoji
-
-```tsx
-interface Style {
-  id: string;
-  name: string;
-  description: string;
-  previewEmoji: string;
-  previewImage?: string;  // NEW: optional thumbnail image
-}
+```
+┌─────────────────────────────┐
+│     🐾                      │
+│    ╲ ╱                      │
+│     X     xShot.ai          │
+│           pets              │
+└─────────────────────────────┘
 ```
 
-**File: `src/pages/Index.tsx`**
+- "X" mark incorporates a subtle paw print
+- "xShot.ai" as main text
+- "pets" in smaller, muted text below
+- Works well as app icon too
 
-1. Compute styles with preview images based on current category
-2. For each style, find the matching example in the current category and use its `afterImage`
-3. Pass enhanced styles array to `StyleSelector`
+---
+
+### Option C: Inline with Divider
+Single line with visual separator.
+
+```
+┌─────────────────────────────┐
+│  xShot  │  🐾 pets          │
+└─────────────────────────────┘
+```
+
+- "xShot" in display font
+- Subtle vertical divider
+- Paw emoji + "pets" in lighter weight
+- Clean and compact
+
+---
+
+### Option D: Superscript Flag (Recommended)
+Modern SaaS style with elevated sub-brand indicator.
+
+```
+┌─────────────────────────────┐
+│                    ╭─────╮  │
+│  xShot            │ pets │  │
+│       .ai          ╰─────╯  │
+└─────────────────────────────┘
+```
+
+- "xShot" as the hero wordmark
+- ".ai" in monospace (JetBrains Mono) for tech feel
+- Floating "pets" pill/flag in sage green (like a notification badge)
+- Optional tiny paw icon inside the pill
+
+---
+
+## Technical Implementation
+
+### Files to Update
+
+| File | Changes |
+|------|---------|
+| `src/components/TopBar.tsx` | Replace logo component with new xShot branding |
+| `index.html` | Update title, meta tags, and OG info |
+
+### TopBar Logo Structure (Option D)
 
 ```tsx
-// Create styles with preview images from current category
-const stylesWithPreviews = styles.map(style => {
-  const matchingExample = categoryExamples.find(e => e.styleId === style.id);
-  return {
-    ...style,
-    previewImage: matchingExample?.afterImage || ""
-  };
-});
+<Link to="/" className="flex items-center gap-1.5 group">
+  {/* Main wordmark */}
+  <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+    xShot
+  </span>
+  <span className="font-mono text-sm text-muted-foreground">.ai</span>
+  
+  {/* Pets badge */}
+  <span className="ml-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+    🐾 pets
+  </span>
+</Link>
+```
+
+### Meta Updates
+
+```html
+<title>xShot.ai Pets — Transform Product Photos into Campaign-Ready Visuals</title>
+<meta name="author" content="xShot.ai" />
+<meta property="og:title" content="xShot.ai Pets — AI Photo Studio for Pet Brands" />
 ```
 
 ---
 
-## Summary
+## Visual Preview
 
-| File | Change |
-|------|--------|
-| `src/components/BeforeAfterSlider.tsx` | Remove eyebrow badge (lines 92-104) |
-| `src/components/StyleSelector.tsx` | Add conditional image rendering |
-| `src/pages/Index.tsx` | Compute styles with category-specific thumbnails |
+The logo would look like:
+
+**xShot**.ai `🐾 pets`
+
+Where:
+- "xShot" is in Fraunces (bold, dark)
+- ".ai" is in JetBrains Mono (muted)
+- The "pets" badge floats to the right in a sage green pill with the paw icon
 
 ---
 
-## Visual Result
+## Questions
 
-- Cleaner slider without the floating badge
-- Style thumbnails show real "after" images when available (like the squirrel toy lifestyle shot)
-- Falls back gracefully to emojis for styles without images yet
-- Thumbnails update dynamically when switching categories
+Which logo concept appeals to you?
+
+- **A**: Badge attached to wordmark
+- **B**: Stacked with paw-X icon
+- **C**: Inline with divider
+- **D**: Superscript floating pill (recommended)
+
+Or would you like a different direction entirely?
 
