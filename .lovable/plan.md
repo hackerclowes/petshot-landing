@@ -1,64 +1,41 @@
 
-# Image Optimization: Convert to WebP
+# Update Legal Pages Logo for Consistency
 
-## Overview
-Convert all 10 example images from JPEG/PNG to WebP format for faster loading times. WebP typically provides 25-35% smaller file sizes compared to JPEG while maintaining the same visual quality.
+## Current Issue
+The logo is inconsistent between pages:
+- **Homepage (TopBar)**: `xShot.ai 🐾 pets` - text-based with a pill badge
+- **Privacy & Terms (LegalPageLayout)**: `PetVision` - with a colored box icon
 
-## Current Images (10 total)
-| File | Current Format |
-|------|---------------|
-| dog-toy-squirrel-before | .jpeg |
-| dog-toy-squirrel-after | .jpeg |
-| cat-scratcher-before | .jpeg |
-| cat-scratcher-after | .jpeg |
-| pet-food-before | .jpeg |
-| pet-food-after | .jpeg |
-| accessories-before | .jpeg |
-| accessories-after | .jpeg |
-| furniture-before | .jpeg |
-| furniture-after | .png |
+## Solution
+Update the `LegalPageLayout.tsx` header to match the `TopBar.tsx` logo style exactly.
 
-## Implementation Steps
+## Changes Required
 
-### 1. Convert Images to WebP
-Create optimized WebP versions of all images:
-- `dog-toy-squirrel-before.webp`
-- `dog-toy-squirrel-after.webp`
-- `cat-scratcher-before.webp`
-- `cat-scratcher-after.webp`
-- `pet-food-before.webp`
-- `pet-food-after.webp`
-- `accessories-before.webp`
-- `accessories-after.webp`
-- `furniture-before.webp`
-- `furniture-after.webp`
+### File: `src/components/LegalPageLayout.tsx`
 
-### 2. Update Import Statements
-**`src/pages/Index.tsx`** - Update all image imports:
+**Current logo code (lines 15-22):**
 ```tsx
-import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.webp";
-import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.webp";
-// ... and so on for all 10 images
+<Link to="/" className="flex items-center gap-2 w-fit">
+  <div className="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center">
+    <div className="w-4 h-4 rounded bg-primary" />
+  </div>
+  <span className="font-display text-lg font-medium tracking-tight">
+    PetVision
+  </span>
+</Link>
 ```
 
-**`src/components/ExamplesModal.tsx`** - Same updates:
+**Updated logo code:**
 ```tsx
-import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.webp";
-import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.webp";
-// ... and so on for all 10 images
+<Link to="/" className="flex items-center gap-1.5 w-fit">
+  <span className="text-base font-medium tracking-tight text-muted-foreground">
+    xShot<span className="text-muted-foreground/60">.ai</span>
+  </span>
+  <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+    🐾 pets
+  </span>
+</Link>
 ```
 
-### 3. Clean Up Old Files
-Remove the original JPEG/PNG files to keep the repo clean:
-- Delete all `.jpeg` files from `src/assets/examples/`
-- Delete the `.png` file from `src/assets/examples/`
-
-## Expected Benefits
-- **Smaller file sizes**: WebP is typically 25-35% smaller than JPEG
-- **Faster page loads**: Less data to transfer = quicker rendering
-- **Same quality**: Visually lossless conversion
-- **Wide browser support**: WebP is supported in all modern browsers
-
-## Technical Notes
-- Vite handles WebP imports the same way as JPEG/PNG - no config changes needed
-- The `<img>` tags in the components don't need any changes since they use the imported asset paths
+## Result
+Both the homepage and legal pages will display the same "xShot.ai 🐾 pets" logo, ensuring brand consistency across the entire site.
