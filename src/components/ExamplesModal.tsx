@@ -9,16 +9,16 @@ import {
 } from "@/components/ui/dialog";
 
 // Import real example images
-import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.webp";
-import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.webp";
-import petFoodBefore from "@/assets/examples/pet-food-before.webp";
-import petFoodAfter from "@/assets/examples/pet-food-after.webp";
-import catScratcherBefore from "@/assets/examples/cat-scratcher-before.webp";
-import catScratcherAfter from "@/assets/examples/cat-scratcher-after.webp";
-import accessoriesBefore from "@/assets/examples/accessories-before.webp";
-import accessoriesAfter from "@/assets/examples/accessories-after.webp";
-import furnitureBefore from "@/assets/examples/furniture-before.webp";
-import furnitureAfter from "@/assets/examples/furniture-after.webp";
+import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
+import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
+import petFoodBefore from "@/assets/examples/pet-food-before.jpeg";
+import petFoodAfter from "@/assets/examples/pet-food-after.jpeg";
+import catScratcherBefore from "@/assets/examples/cat-scratcher-before.jpeg";
+import catScratcherAfter from "@/assets/examples/cat-scratcher-after.jpeg";
+import accessoriesBefore from "@/assets/examples/accessories-before.jpeg";
+import accessoriesAfter from "@/assets/examples/accessories-after.jpeg";
+import furnitureBefore from "@/assets/examples/furniture-before.jpeg";
+import furnitureAfter from "@/assets/examples/furniture-after.png";
 
 interface ExampleItem {
   id: string;
