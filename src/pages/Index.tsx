@@ -14,6 +14,8 @@ import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg
 import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
 import petFoodBefore from "@/assets/examples/pet-food-before.jpeg";
 import petFoodAfter from "@/assets/examples/pet-food-after.jpeg";
+import catScratcherBefore from "@/assets/examples/cat-scratcher-before.jpeg";
+import catScratcherAfter from "@/assets/examples/cat-scratcher-after.jpeg";
 
 const SIGNUP_URL = "#signup";
 
@@ -29,7 +31,7 @@ const categories = [
 // One example per category (simplified - no style variations on homepage)
 const examples = [
   { id: "dog-toys", categoryId: "dog-toys", beforeImage: dogToySquirrelBefore, afterImage: dogToySquirrelAfter, productName: "Squirrel Plush Toy", styleName: "Lifestyle" },
-  { id: "cat-products", categoryId: "cat-products", beforeImage: "", afterImage: "", productName: "Cat Scratcher", styleName: "Lifestyle" },
+  { id: "cat-products", categoryId: "cat-products", beforeImage: catScratcherBefore, afterImage: catScratcherAfter, productName: "Cat Scratcher", styleName: "Lifestyle" },
   { id: "pet-food", categoryId: "pet-food", beforeImage: petFoodBefore, afterImage: petFoodAfter, productName: "Premium Kibble", styleName: "Lifestyle" },
   { id: "accessories", categoryId: "accessories", beforeImage: "", afterImage: "", productName: "Leather Leash", styleName: "Lifestyle" },
   { id: "beds", categoryId: "beds", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Lifestyle" },
