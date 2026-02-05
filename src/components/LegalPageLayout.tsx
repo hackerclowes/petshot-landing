@@ -12,12 +12,12 @@ const LegalPageLayout = ({ title, lastUpdated, children }: LegalPageLayoutProps)
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
         <header className="px-6 lg:px-12 py-4 lg:py-6 border-b border-border">
-          <Link to="/" className="flex items-center gap-2 w-fit">
-            <div className="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center">
-              <div className="w-4 h-4 rounded bg-primary" />
-            </div>
-            <span className="font-display text-lg font-medium tracking-tight">
-              PetVision
+          <Link to="/" className="flex items-center gap-1.5 w-fit group">
+            <span className="text-base font-medium tracking-tight text-muted-foreground">
+              xShot<span className="text-muted-foreground/60">.ai</span>
+            </span>
+            <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+              🐾 pets
             </span>
           </Link>
         </header>
