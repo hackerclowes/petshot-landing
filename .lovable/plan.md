@@ -1,183 +1,64 @@
 
+# Image Optimization: Convert to WebP
 
-# Pricing Model Simplification - Critical Evaluation
+## Overview
+Convert all 10 example images from JPEG/PNG to WebP format for faster loading times. WebP typically provides 25-35% smaller file sizes compared to JPEG while maintaining the same visual quality.
 
-## Problems with Current Model
+## Current Images (10 total)
+| File | Current Format |
+|------|---------------|
+| dog-toy-squirrel-before | .jpeg |
+| dog-toy-squirrel-after | .jpeg |
+| cat-scratcher-before | .jpeg |
+| cat-scratcher-after | .jpeg |
+| pet-food-before | .jpeg |
+| pet-food-after | .jpeg |
+| accessories-before | .jpeg |
+| accessories-after | .jpeg |
+| furniture-before | .jpeg |
+| furniture-after | .png |
 
-### 1. Time-Based Access Creates Anxiety
-- "3 days access" makes users think: "What if I don't finish in time?"
-- Creates pressure that can prevent purchase (especially for busy business owners)
-- Feels punitive rather than generous
+## Implementation Steps
 
-### 2. Too Many Variables
-Current model has 4 variables per tier:
-- Duration
-- Exports
-- Price
-- Subscriber price
+### 1. Convert Images to WebP
+Create optimized WebP versions of all images:
+- `dog-toy-squirrel-before.webp`
+- `dog-toy-squirrel-after.webp`
+- `cat-scratcher-before.webp`
+- `cat-scratcher-after.webp`
+- `pet-food-before.webp`
+- `pet-food-after.webp`
+- `accessories-before.webp`
+- `accessories-after.webp`
+- `furniture-before.webp`
+- `furniture-after.webp`
 
-This is cognitive overload for impulse buyers from Meta ads.
-
-### 3. Subscription Value is Unclear
-"50% off packs" requires mental math. Users have to:
-1. See the pack price
-2. Toggle subscription
-3. Calculate if monthly fee is worth it
-4. Decide
-
-Too many steps for an impulse decision.
-
----
-
-## Proposed Simplified Model
-
-### Core Philosophy
-**Subscription = Unlimited Access + Monthly Exports**
-**Packs = Extra Exports (Never Expire)**
-
-### New Structure
-
-| Option | What You Get | Price |
-|--------|--------------|-------|
-| **Free Trial** | 10 generations, 2 exports | $0 (card required) |
-| **Subscription** | Unlimited generations + 100 exports/month | $99/month |
-| **Export Packs** (never expire) | | |
-| - Starter | 25 exports | $49 |
-| - Pro | 75 exports | $99 |
-| - Studio | 200 exports | $199 |
-
-### Why This Works Better
-
-1. **One subscription tier** - No complexity
-2. **Exports never expire** - No time pressure, easy to understand
-3. **Clear value prop**: Subscribe = unlimited access with generous monthly allowance
-4. **Packs for flexibility**: Non-subscribers or subscribers who need extra
-
----
-
-## Revised Visual Hierarchy
-
-```text
-+----------------------------------------------------------+
-|  Get Started                                        [X]  |
-+----------------------------------------------------------+
-|                                                          |
-|  TRY FREE                                                |
-|  +----------------------------------------------------+  |
-|  |  [Sparkle] Test the Magic                          |  |
-|  |  10 generations · 2 exports · Card required        |  |
-|  |                               [Start Free Trial →] |  |
-|  +----------------------------------------------------+  |
-|                                                          |
-|  SUBSCRIBE FOR UNLIMITED ACCESS                          |
-|  +----------------------------------------------------+  |
-|  |  $99/month              [Subscribe Now →]          |  |
-|  |                                                    |  |
-|  |  ✓ Unlimited generations                           |  |
-|  |  ✓ 100 exports per month                           |  |
-|  |  ✓ Priority support                                |  |
-|  |  ✓ Cancel anytime                                  |  |
-|  +----------------------------------------------------+  |
-|                                                          |
-|  OR BUY EXPORT PACKS (never expire)                      |
-|                                                          |
-|  +---------------+ +---------------+ +---------------+   |
-|  | STARTER       | | PRO           | | STUDIO        |   |
-|  | 25 exports    | | 75 exports    | | 200 exports   |   |
-|  |               | | ★ Best value  | |               |   |
-|  |    $49        | |     $99       | |    $199       |   |
-|  |               | |               | |               |   |
-|  | [Start Free]  | | [Start Free]  | | [Start Free]  |   |
-|  +---------------+ +---------------+ +---------------+   |
-|                                                          |
-+----------------------------------------------------------+
-```
-
----
-
-## Key Changes
-
-### 1. Subscription is Primary
-- Moved UP in visual hierarchy (not a toggle at bottom)
-- Clear, prominent section with benefits listed
-- $99/month with 100 exports is excellent value (vs $99 for 75 one-time)
-
-### 2. Export Packs are Secondary
-- Positioned as "OR" alternative for those who don't want monthly
-- Simplified to just export counts - no duration
-- "Never expire" is the key selling point
-
-### 3. Removed Time Limits
-- No more "3 days", "7 days", "30 days"
-- Exports are yours forever once purchased
-- Reduces anxiety, increases perceived value
-
-### 4. Removed Toggle Complexity
-- No more switching between subscriber/non-subscriber views
-- Both options visible at once
-- User self-selects based on their needs
-
----
-
-## Technical Changes
-
-### File: `src/components/PricingModal.tsx`
-
-**Data Structure Updates:**
+### 2. Update Import Statements
+**`src/pages/Index.tsx`** - Update all image imports:
 ```tsx
-const subscription = {
-  price: 99,
-  exportsPerMonth: 100,
-  features: [
-    "Unlimited generations",
-    "100 exports per month",
-    "Priority support",
-    "Cancel anytime"
-  ]
-};
-
-const exportPacks = [
-  { id: "starter", name: "Starter", exports: 25, price: 49 },
-  { id: "pro", name: "Pro", exports: 75, price: 99, bestValue: true },
-  { id: "studio", name: "Studio", exports: 200, price: 199 },
-];
+import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.webp";
+import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.webp";
+// ... and so on for all 10 images
 ```
 
-**Layout Changes:**
-1. Remove the toggle/switch entirely
-2. Add subscription section between trial and packs
-3. Change "Step 2" header to "Subscribe for Unlimited Access"
-4. Add "Or Buy Export Packs" section below
-5. Add "Never expire" badge to pack cards
+**`src/components/ExamplesModal.tsx`** - Same updates:
+```tsx
+import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.webp";
+import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.webp";
+// ... and so on for all 10 images
+```
 
-**Visual Updates:**
-- Subscription card: Primary border, gradient background, prominent CTA
-- Export packs: Secondary styling, smaller cards
-- Remove duration/clock icons, simplify to just export count
+### 3. Clean Up Old Files
+Remove the original JPEG/PNG files to keep the repo clean:
+- Delete all `.jpeg` files from `src/assets/examples/`
+- Delete the `.png` file from `src/assets/examples/`
 
----
+## Expected Benefits
+- **Smaller file sizes**: WebP is typically 25-35% smaller than JPEG
+- **Faster page loads**: Less data to transfer = quicker rendering
+- **Same quality**: Visually lossless conversion
+- **Wide browser support**: WebP is supported in all modern browsers
 
-## Pricing Psychology
-
-### Why $99/month works:
-- **100 exports/month** at $99 = $0.99/export
-- **75 one-time exports** at $99 = $1.32/export
-- Subscription is clearly better value for regular users
-- Round number, professional price point
-
-### Why packs still matter:
-- One-off users don't want commitment
-- Agencies may need burst capacity beyond 100/month
-- "Never expire" removes purchase anxiety
-
----
-
-## Summary
-
-This redesign:
-1. **Simplifies decision** - Subscribe OR buy packs (not both)
-2. **Removes time pressure** - Exports never expire
-3. **Elevates subscription** - Clear best value for regular users
-4. **Reduces cognitive load** - Fewer numbers, clearer hierarchy
-5. **Matches impulse behavior** - Quick scan, obvious choice
-
+## Technical Notes
+- Vite handles WebP imports the same way as JPEG/PNG - no config changes needed
+- The `<img>` tags in the components don't need any changes since they use the imported asset paths
