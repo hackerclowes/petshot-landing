@@ -18,6 +18,8 @@ import catScratcherBefore from "@/assets/examples/cat-scratcher-before.jpeg";
 import catScratcherAfter from "@/assets/examples/cat-scratcher-after.jpeg";
 import accessoriesBefore from "@/assets/examples/accessories-before.jpeg";
 import accessoriesAfter from "@/assets/examples/accessories-after.jpeg";
+import furnitureBefore from "@/assets/examples/furniture-before.jpeg";
+import furnitureAfter from "@/assets/examples/furniture-after.png";
 
 const SIGNUP_URL = "#signup";
 
@@ -36,7 +38,7 @@ const examples = [
   { id: "cat-products", categoryId: "cat-products", beforeImage: catScratcherBefore, afterImage: catScratcherAfter, productName: "Cat Scratcher", styleName: "Lifestyle" },
   { id: "pet-food", categoryId: "pet-food", beforeImage: petFoodBefore, afterImage: petFoodAfter, productName: "Premium Kibble", styleName: "Lifestyle" },
   { id: "accessories", categoryId: "accessories", beforeImage: accessoriesBefore, afterImage: accessoriesAfter, productName: "Grooming Brush", styleName: "Lifestyle" },
-  { id: "beds", categoryId: "beds", beforeImage: "", afterImage: "", productName: "Orthopedic Pet Bed", styleName: "Lifestyle" },
+  { id: "beds", categoryId: "beds", beforeImage: furnitureBefore, afterImage: furnitureAfter, productName: "Guinea Pig House", styleName: "Lifestyle" },
 ];
 
 const Index = () => {
