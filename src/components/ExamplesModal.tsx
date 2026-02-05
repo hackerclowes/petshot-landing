@@ -11,6 +11,14 @@ import {
 // Import real example images
 import dogToySquirrelBefore from "@/assets/examples/dog-toy-squirrel-before.jpeg";
 import dogToySquirrelAfter from "@/assets/examples/dog-toy-squirrel-after.jpeg";
+import petFoodBefore from "@/assets/examples/pet-food-before.jpeg";
+import petFoodAfter from "@/assets/examples/pet-food-after.jpeg";
+import catScratcherBefore from "@/assets/examples/cat-scratcher-before.jpeg";
+import catScratcherAfter from "@/assets/examples/cat-scratcher-after.jpeg";
+import accessoriesBefore from "@/assets/examples/accessories-before.jpeg";
+import accessoriesAfter from "@/assets/examples/accessories-after.jpeg";
+import furnitureBefore from "@/assets/examples/furniture-before.jpeg";
+import furnitureAfter from "@/assets/examples/furniture-after.png";
 
 interface ExampleItem {
   id: string;
@@ -24,20 +32,13 @@ interface ExampleItem {
 // Examples with real and placeholder images
 const exampleItems: ExampleItem[] = [
   { id: "1", category: "Dog Products", productName: "Squirrel Plush Toy", styleName: "Lifestyle", beforeImage: dogToySquirrelBefore, afterImage: dogToySquirrelAfter },
-  { id: "2", category: "Dog Products", productName: "Rope Tug Toy", styleName: "Studio Pro", beforeImage: "", afterImage: "" },
-  { id: "3", category: "Dog Products", productName: "Plush Dog Toy", styleName: "Outdoor", beforeImage: "", afterImage: "" },
-  { id: "4", category: "Cat Products", productName: "Cat Scratcher", styleName: "Minimal", beforeImage: "", afterImage: "" },
-  { id: "5", category: "Cat Products", productName: "Feather Wand", styleName: "Lifestyle", beforeImage: "", afterImage: "" },
-  { id: "6", category: "Cat Products", productName: "Cat Tree", styleName: "Studio Pro", beforeImage: "", afterImage: "" },
-  { id: "7", category: "Pet Food", productName: "Premium Kibble Bag", styleName: "Kitchen", beforeImage: "", afterImage: "" },
-  { id: "8", category: "Pet Food", productName: "Treat Pouch", styleName: "Lifestyle", beforeImage: "", afterImage: "" },
-  { id: "9", category: "Pet Food", productName: "Wet Food Can", styleName: "Minimal", beforeImage: "", afterImage: "" },
-  { id: "10", category: "Accessories", productName: "Leather Collar", styleName: "Outdoor", beforeImage: "", afterImage: "" },
-  { id: "11", category: "Accessories", productName: "Retractable Leash", styleName: "Studio Pro", beforeImage: "", afterImage: "" },
-  { id: "12", category: "Accessories", productName: "Travel Bowl", styleName: "Adventure", beforeImage: "", afterImage: "" },
+  { id: "2", category: "Cat Products", productName: "Cat Scratcher", styleName: "Lifestyle", beforeImage: catScratcherBefore, afterImage: catScratcherAfter },
+  { id: "3", category: "Pet Food", productName: "Premium Kibble", styleName: "Lifestyle", beforeImage: petFoodBefore, afterImage: petFoodAfter },
+  { id: "4", category: "Accessories", productName: "Grooming Brush", styleName: "Lifestyle", beforeImage: accessoriesBefore, afterImage: accessoriesAfter },
+  { id: "5", category: "Furniture", productName: "Guinea Pig House", styleName: "Lifestyle", beforeImage: furnitureBefore, afterImage: furnitureAfter },
 ];
 
-const filterCategories = ["All", "Dog Products", "Cat Products", "Pet Food", "Accessories"];
+const filterCategories = ["All", "Dog Products", "Cat Products", "Pet Food", "Accessories", "Furniture"];
 
 interface ExamplesModalProps {
   open: boolean;
