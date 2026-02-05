@@ -5,12 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 interface Example {
   id: string;
   categoryId: string;
-  styleId: string;
   beforeImage: string;
   afterImage: string;
   productName: string;
   styleName: string;
-  styleDetail: string;
 }
 
 interface BeforeAfterSliderProps {
