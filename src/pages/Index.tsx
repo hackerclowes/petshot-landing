@@ -79,7 +79,7 @@ const Index = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <span className="block font-display text-4xl lg:text-[56px] tracking-tighter text-foreground leading-[1.1]">
-                The AI photo studio
+                AI product photography
               </span>
               <span className="block font-display text-4xl lg:text-[56px] tracking-tighter text-foreground leading-[1.1] font-semibold">
                 built for pet brands
@@ -155,19 +155,34 @@ const Index = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.5 }}
         >
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-muted-foreground/50">
+              Part of the xShot.ai family
+            </span>
             <div className="flex items-center gap-4">
-              <Link 
-                to="/privacy" 
+              <Link
+                to="/privacy"
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 Privacy
               </Link>
-              <Link 
-                to="/terms" 
+              <Link
+                to="/terms"
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 Terms
+              </Link>
+              <Link
+                to="/prohibited-use"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Prohibited Use
+              </Link>
+              <Link
+                to="/copyright"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Copyright
               </Link>
             </div>
           </div>

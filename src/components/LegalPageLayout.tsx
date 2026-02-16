@@ -12,12 +12,12 @@ const LegalPageLayout = ({ title, lastUpdated, children }: LegalPageLayoutProps)
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
         <header className="px-6 lg:px-12 py-4 lg:py-6 border-b border-border">
-          <Link to="/" className="flex items-center gap-1.5 w-fit group">
-            <span className="text-base font-medium tracking-tight text-muted-foreground">
-              xShot<span className="text-muted-foreground/60">.ai</span>
+          <Link to="/" className="flex items-center gap-2 w-fit group">
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              PetShot
             </span>
-            <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
-              🐾 pets
+            <span className="text-xs text-muted-foreground/60">
+              by xShot.ai
             </span>
           </Link>
         </header>
@@ -47,17 +47,29 @@ const LegalPageLayout = ({ title, lastUpdated, children }: LegalPageLayoutProps)
               ← Back to home
             </Link>
             <div className="flex items-center gap-4">
-              <Link 
-                to="/privacy" 
+              <Link
+                to="/privacy"
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 Privacy
               </Link>
-              <Link 
-                to="/terms" 
+              <Link
+                to="/terms"
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 Terms
+              </Link>
+              <Link
+                to="/prohibited-use"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Prohibited Use
+              </Link>
+              <Link
+                to="/copyright"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+              >
+                Copyright
               </Link>
             </div>
           </div>
